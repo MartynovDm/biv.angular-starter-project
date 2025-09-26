@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CalculationPriceComponent } from './components/calculation-price/calculation-price.component';
 import { CalculationPromoComponent } from './components/calculation-promo/calculation-promo.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { CalculationService } from './services/calculation.service';
 
 @Component({
   selector: 'app-calculation',
@@ -27,4 +28,10 @@ export class CalculationComponent {
     promo: this.promoForm,
     isCalculationAccepted: new FormControl(false),
   });
+
+  calculationService = inject(CalculationService);
+
+  calculate() {
+    this.calculationService.calculate(this.calculationForm.getRawValue());
+  }
 }
