@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-calculation-price',
   standalone: true,
   imports: [],
   templateUrl: './calculation-price.component.html',
-  styleUrl: './calculation-price.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrls: ['./calculation-price.component.scss', '../../calculation.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CalculationPriceComponent {
-
+  @Input({ required: true })
+  calculationPriceForm = new FormGroup({});
 }
